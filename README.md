@@ -10,9 +10,35 @@
 
 ## Быстрый запуск для проверяющего
 
-Нужны **Windows 10/11**, [**.NET SDK 10**](https://dotnet.microsoft.com/download/dotnet/10.0) и [**PostgreSQL 17 для Windows**](https://www.postgresql.org/download/windows/) с компонентами **PostgreSQL Server** и **Command Line Tools**. При первом запуске нужен доступ к NuGet. Docker, Node.js, Visual Studio и пароль от существующего сервера PostgreSQL для демо не требуются.
+**Для запуска проекта требуется .NET SDK 10. Одного .NET Runtime недостаточно.** Скрипт `demo.bat` собирает проект из исходного кода.
 
-Откройте PowerShell от обычного пользователя и выполните три команды.
+На **Windows 10/11** установите [**PostgreSQL 17 для Windows**](https://www.postgresql.org/download/windows/) с компонентами **PostgreSQL Server** и **Command Line Tools**. При первом запуске нужен доступ к NuGet. Docker, Node.js, Visual Studio и пароль от существующего сервера PostgreSQL для демо не требуются.
+
+**1. Откройте Windows PowerShell и проверьте установленные SDK.**
+
+```powershell
+dotnet --list-sdks
+```
+
+Если в списке есть версия `10.0.x`, переходите к шагу 5. Если её нет или PowerShell не распознаёт команду `dotnet`, выполните шаги 2–4.
+
+**2. Установите .NET SDK 10.**
+
+```powershell
+winget install Microsoft.DotNet.SDK.10
+```
+
+Если `winget` недоступен, [скачайте установщик .NET SDK 10 для Windows](https://dotnet.microsoft.com/download/dotnet/10.0) и запустите его.
+
+**3. После установки закройте PowerShell и откройте его заново.**
+
+**4. Повторите проверку.** В списке должна появиться версия `10.0.x`.
+
+```powershell
+dotnet --list-sdks
+```
+
+**5. Скачайте и запустите проект.** Выполните команды в PowerShell от обычного пользователя.
 
 ```powershell
 git clone https://github.com/MikGrevSU/Transit-Planner-API.git
