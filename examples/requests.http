@@ -1,0 +1,26 @@
+### Все остановки
+GET http://localhost:5080/api/stops
+
+### Прямая поездка
+GET http://localhost:5080/api/journeys/plan?fromStopId=8&toStopId=13&time=09:00&allowTransfers=false
+
+### Одна пересадка
+GET http://localhost:5080/api/journeys/plan?fromStopId=8&toStopId=7&time=09:00&limit=5
+
+### Нет пути до аэропорта
+GET http://localhost:5080/api/journeys/plan?fromStopId=8&toStopId=15&time=09:00
+
+### Ближайшие автобусы
+GET http://localhost:5080/api/stops/1/departures?time=09:00&limit=5
+
+### Направления через Satbayev University
+GET http://localhost:5080/api/stops/1/routes
+
+### Расписание направления
+GET http://localhost:5080/api/routes/1/schedule
+
+### Одинаковые остановки, ожидается 400
+GET http://localhost:5080/api/journeys/plan?fromStopId=8&toStopId=8&time=09:00
+
+### Несуществующая остановка, ожидается 404
+GET http://localhost:5080/api/stops/999999/departures

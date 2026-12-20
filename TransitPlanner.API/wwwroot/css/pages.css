@@ -1,0 +1,200 @@
+/* Направления */
+.catalog { display:grid; grid-template-columns:minmax(315px, 37%) minmax(0,1fr); gap:24px; align-items:start }
+.directory { padding:16px 0 0; overflow:hidden }
+.directory .field { margin:0 16px 12px; width:auto }
+.line-row { display:grid; width:100%; grid-template-columns:68px minmax(0,1fr) 16px; text-align:left; padding:15px 18px; border-radius:0; gap:10px; font-weight:400 }
+.line-row[aria-pressed=true] { background:var(--tint); box-shadow:inset 3px 0 var(--blue) }
+.line-row small { margin-top:3px; line-height:1.3 }
+#line { padding:24px; scroll-margin-top:12px }
+.line-head { justify-content:flex-start; padding-bottom:18px; border-bottom:1px solid var(--line) }
+.line-head .badge { background:var(--blue); color:white; font-size:18px }
+.line-head h2 { margin-bottom:4px }
+.upcoming { color:var(--blue); gap:12px; margin-top:18px; font-size:14px }
+#line section { margin-top:24px }
+.path { padding:0; list-style:none; margin:12px 0 0 }
+.path li { display:flex; justify-content:space-between; gap:12px; padding:9px 0 9px 27px; position:relative }
+.path li::after { content:""; position:absolute; width:2px; left:6px; inset-block:0; background:#a1bff6 }
+.path li::before { left:1px; z-index:1; top:14px }
+.path li:first-child::before,.path li:last-child::before { background:var(--blue) }
+.path li:first-child::after { top:20px }
+.path li:last-child::after { bottom:calc(100% - 20px) }
+.path li:only-child::after { display:none }
+.path li span { font-size:14px; flex:none }
+.schedule { border-top:1px solid var(--line); padding-top:20px }
+.schedule p { font-size:14px; margin:7px 0 14px }
+.times-grid { display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(62px,1fr)) }
+.times-grid time { text-align:center; border-radius:5px; background:#f1f5fb; padding:6px 3px; font-size:14px; overflow-wrap:anywhere }
+/* Управление */
+#login { width:min(100%,440px); margin:50px auto; padding:32px }
+#login p { margin:10px 0 22px; color:var(--muted) }
+#login .primary { margin-top:22px; width:100% }
+.toolbar { margin:22px 0 18px }
+.toolbar .field { max-width:380px }
+.toolbar select { flex:1; width:0; text-overflow:ellipsis; padding-right:8px }
+.toolbar button { margin-left:auto }
+#status { margin-bottom:16px }
+.table { overflow:hidden }
+table { border-collapse:collapse; width:100%; text-align:left }
+td,th { padding:11px 20px; border-bottom:1px solid var(--line) }
+td { max-width:360px }
+th { background:#f0f4fa; color:#485875; font-size:14px; font-weight:600; padding-block:14px }
+tr:last-child td { border:0 }
+th:last-child,td:last-child { text-align:right }
+.row-actions { white-space:nowrap; padding-block:5px }
+.row-actions button { font-size:14px }
+.row-actions button+button { margin-left:8px }
+dialog { width:min(450px,calc(100% - 32px)); padding:0; border:none; border-radius:10px; max-height:92dvh; color:var(--ink) }
+dialog::backdrop { background:#10233f66 }
+body:has(dialog[open]) { overflow:hidden }
+#editor { padding:20px 26px 26px }
+#editor .title { margin-bottom:12px }
+#close { margin-right:-12px; color:var(--muted) }
+#inputs { display:grid; gap:15px; grid-template-columns:minmax(0,1fr) }
+#inputs select { text-overflow:ellipsis }
+.dialog-actions { justify-content:flex-end; gap:10px; margin-top:24px }
+.destructive { background:var(--red) }
+.destructive:hover { background:#a11b1b }
+/* Справка по API */
+.developers p { color:var(--muted); margin:10px 0 }
+.developers .panel { padding:24px }
+.intro { margin-top:24px }
+.intro p:last-child { margin-bottom:0 }
+.developer-grid { display:grid; grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr); margin-top:20px; gap:20px; align-items:start }
+.developers h2 { margin-bottom:14px }
+.endpoint { padding:12px 0; border-bottom:1px solid var(--line) }
+.endpoint:last-child { border:0; padding-bottom:0 }
+.endpoint small { margin-top:4px }
+code { font:14px/1.55 Consolas,monospace; overflow-wrap:anywhere }
+code b { color:#14703d }
+.snippet { background:#f4f7fb; display:flex; align-items:start; flex-wrap:wrap; border-radius:7px; padding:8px 12px; min-height:50px }
+.snippet pre { white-space:pre-wrap; flex:1 1 220px; min-width:0; padding:10px 0 }
+.snippet button { font-size:13px; padding:0 4px; margin-left:auto }
+#examples .title { margin:16px 0 8px }
+#languages { margin-bottom:14px }
+/* Планшеты и телефоны */
+@media(max-width:1080px) {
+    .wrap { width:calc(100% - 48px) }
+    .header-row { gap:34px }
+    nav { gap:22px }
+    .skyline { background-size:65% auto }
+    #plan { padding:22px }
+    .fields { gap:8px }
+    .when { margin-left:4px }
+    .field { padding:0 10px; gap:7px }
+    .field input { font-size:15px }
+    .journey>summary { grid-template-columns:1.25fr 1fr 1fr 1fr auto; padding:16px }
+    .more span { display:none }
+    .toolbar .field { max-width:300px }
+}
+@media(max-width:920px) {
+    .header-row { gap:23px }
+    nav { gap:16px; font-size:14px }
+    .brand { font-size:19px; gap:7px }
+    .fields { grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr); gap:14px }
+    .when { grid-column:1/-1; display:flex; align-items:center; margin:0; gap:16px }
+    .when .field { max-width:200px }
+    .when label { margin:0 }
+    .actions { margin-top:16px }
+    .journey>summary { grid-template-columns:1fr 1fr auto; gap:10px }
+    .times { grid-row:1; grid-column:1 }
+    .duration { grid-row:1; grid-column:2; display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+    .meta { grid-column:2 }
+    .more { grid-area:1/3/3/4 }
+    .catalog { gap:14px; grid-template-columns:minmax(280px,40%) minmax(0,1fr) }
+    .developer-grid { grid-template-columns:1fr }
+    .toolbar .field { max-width:230px }
+    .tabs { gap:14px }
+    td,th { padding-inline:12px }
+}
+@media(max-width:800px) {
+    .header-row { justify-content:space-between; height:60px }
+    .menu { display:inline-flex; margin-right:-9px }
+    nav { display:none; position:absolute; top:100%; left:0; right:0; height:auto; background:white; padding:10px 18px; box-shadow:0 5px 12px #12325217 }
+    nav.open { display:block }
+    nav a { min-height:46px; padding:0 10px }
+    nav a[aria-current] { background:var(--tint); border-radius:6px }
+    nav a[aria-current]::after { display:none }
+    .catalog { display:block }
+    #lines { max-height:290px; overflow:auto }
+    #line { margin-top:18px }
+    .skyline { height:130px }
+    .title { flex-wrap:wrap; gap:10px }
+    .departure { grid-template-columns:67px 1fr auto 124px 16px; gap:10px; padding-inline:16px }
+    .toolbar { flex-wrap:wrap; gap:10px }
+    .toolbar select { order:3; flex:1 0 100%; width:100% }
+    .toolbar .field { flex:1; max-width:none }
+    .admin .tabs { display:grid; grid-template-columns:1fr 1fr; gap:3px }
+    .admin .tabs button { font-size:14px }
+    table,tbody,tr,td { display:block; max-width:none }
+    thead { position:absolute; clip-path:inset(100%); width:1px; height:1px; overflow:hidden }
+    tr { padding:12px 14px; border-bottom:1px solid var(--line) }
+    td { display:grid; grid-template-columns:minmax(90px,35%) minmax(0,1fr); gap:8px; border:0; padding:4px 0; font-weight:500 }
+    td[data-label]::before { content:attr(data-label); font-weight:400; font-size:14px; color:var(--muted) }
+    .row-actions { display:flex; justify-content:flex-end; gap:5px; padding:2px 0 0 }
+    .row-actions button { padding-inline:5px }
+}
+@media(max-width:620px) {
+    .wrap { width:calc(100% - 32px) }
+    main { padding-top:24px }
+    .skyline { height:108px; padding-bottom:16px; background-position:right bottom; background-size:54% auto }
+    .skyline .city { margin-bottom:5px; font-size:14px }
+    h1 { font-size:25px }
+    .skyline h1 { font-size:clamp(21px,5.6vw,25px) }
+    h2 { font-size:19px }
+    #plan { padding:17px 16px }
+    .fields { display:block; position:relative }
+    .combo { margin-bottom:13px }
+    .combo:first-child { margin-bottom:23px }
+    .combo label,.when label { margin-bottom:6px }
+    #swap { position:absolute; top:79px; right:9px; z-index:2; background:white; color:var(--blue); transform:rotate(90deg); width:40px; height:40px; min-height:40px }
+    .combo .field { padding-right:14px }
+    .when { display:block }
+    .when .field { max-width:none }
+    .field input { font-size:16px }
+    .actions { display:grid; gap:10px; margin-top:8px }
+    .actions,.actions button { width:100% }
+    .actions { grid-template-columns:100% }
+    .selector { margin-left:-8px; max-width:100% }
+    .planner section { margin-top:23px }
+    .planner .title { margin-bottom:10px; gap:4px }
+    .departure { grid-template-columns:60px minmax(0,1fr) auto; gap:2px 10px; padding:14px 12px }
+    .departure>svg { display:none }
+    .destination,.departure strong { font-size:14px }
+    .departure strong { max-width:78px; grid-column:3; grid-row:1/3 }
+    .eta { grid-column:2; font-size:13px }
+    .departure .badge { grid-row:1/3 }
+    .badge { min-width:55px; padding:5px 7px; font-size:15px; gap:4px }
+    .badge svg { width:15px }
+    .journey>summary { grid-template-columns:1fr auto; gap:12px 6px; padding:15px 12px }
+    .times { font-size:16px; gap:5px }
+    .buses { grid-area:2/1; gap:4px }
+    .duration { display:block; text-align:right }
+    .fast { font-size:12px; margin-left:auto; padding:2px 4px }
+    .meta { grid-area:3/1/4/3; display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:14px }
+    .meta span { margin:0 }
+    .more { grid-area:2/2; justify-self:end; gap:2px; font-size:14px }
+    .more span { display:inline }
+    .detail { margin:0 12px }
+    .point { grid-template-columns:56px 1fr; gap:26px }
+    .segment::before { left:65px }
+    .point::after { left:60px }
+    .ride,.middle { margin-left:82px }
+    .via::before { left:-20px }
+    .foot { align-items:start; font-size:12px }
+    .foot svg { width:15px }
+    .links { gap:12px; font-size:14px }
+    .links .primary { padding:0 12px }
+    .developer-grid { gap:14px }
+    .developers .panel,#line,#login,#editor { padding:16px }
+    .line-head { gap:10px }
+    .line-head h2 { font-size:17px }
+    .tabs { gap:10px }
+    .tabs button { font-size:14px }
+    .toolbar button { padding-inline:12px }
+    #recent .title,#results .title { align-items:center }
+    #recent h2,#results h2 { font-size:17px }
+    .title button.text { font-size:14px; padding-inline:0 }
+    .snippet { padding:6px 10px }
+    .table .row-actions { justify-content:space-between }
+    .combo ul { max-height:200px }
+}

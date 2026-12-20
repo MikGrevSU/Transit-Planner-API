@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Управление · Transit Planner</title>
+  <link rel="icon" href="/assets/logo.svg">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <script type="module" src="/js/admin.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header></header>
+  <main id="main" class="wrap admin">
+    <form id="login" class="panel" autocomplete="off">
+      <h1>Управление</h1>
+      <p>Для изменения данных введите ключ администратора.</p>
+      <label for="key">Ключ администратора</label>
+      <div class="field" data-icon="key"><input id="key" type="password" required autocomplete="off" placeholder="X-API-Key"></div>
+      <div role="alert" id="loginError" hidden></div>
+      <button class="primary">Войти</button>
+    </form>
+    <section id="desk" hidden>
+      <div class="title"><h1>Управление</h1><button id="logout" data-icon="exit" class="text">Выйти</button></div>
+      <div id="tabs" class="tabs" role="group" aria-label="Разделы"></div>
+      <div class="toolbar">
+        <div class="field" data-icon="search"><input type="search" id="search" placeholder="Поиск" aria-label="Поиск записей"></div>
+        <select aria-label="Направление маршрута" id="direction" hidden></select>
+        <button id="add" data-icon="plus" class="primary">Добавить</button>
+      </div>
+      <div id="status" role="status" hidden></div>
+      <div class="panel table" id="records" aria-live="polite"></div>
+    </section>
+    <dialog aria-labelledby="dialogTitle">
+      <form id="editor">
+        <div class="title"><h2 id="dialogTitle"></h2><button type="button" class="icon-button" data-icon="close" id="close" aria-label="Закрыть"></button></div>
+        <div id="inputs"></div>
+        <div id="formError" role="alert" hidden></div>
+        <div class="dialog-actions"><button type="button" class="outline" id="cancel">Отмена</button><button id="save" class="primary">Сохранить</button></div>
+      </form>
+    </dialog>
+  </main>
+  <footer></footer>
+</body>
+</html>

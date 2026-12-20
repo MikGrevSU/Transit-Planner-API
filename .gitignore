@@ -1,0 +1,26 @@
+**/bin/
+**/obj/
+.vs/
+.idea/
+.vscode/
+.local/
+TestResults/
+*.user
+*.suo
+*.log
+*.tmp
+*.bak
+*.pfx
+*.key
+*.pem
+.env
+.env.*
+secrets.json
+appsettings.Local*.json
+appsettings.*.Local.json
+*.pubxml
+.DS_Store
+__pycache__/
+*.pyc
+~$*.docx
+/Чек-лист проверки проекта 1.docx

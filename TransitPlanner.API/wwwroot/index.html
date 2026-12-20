@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Планирование · Transit Planner</title>
+  <link rel="icon" href="/assets/logo.svg">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <script type="module" src="/js/planner.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header></header>
+  <main id="main" class="wrap planner">
+    <div class="skyline">
+      <div><div class="city" data-icon="pin">Алматы</div><h1>Куда поедем?</h1></div>
+    </div>
+    <form id="plan" class="panel" novalidate>
+      <div class="fields">
+        <div class="combo" id="fromBox">
+          <label for="from">Откуда</label>
+          <div class="field" data-icon="start">
+            <input id="from" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fromList" autocomplete="off" placeholder="Название остановки" maxlength="150">
+            <button type="button" class="icon-button clear" aria-label="Очистить поле «Откуда»" data-icon="close" hidden></button>
+          </div>
+          <ul role="listbox" id="fromList" aria-label="Откуда" hidden></ul>
+        </div>
+        <button type="button" id="swap" class="icon-button" aria-label="Поменять остановки местами" title="Поменять местами" data-icon="swap"></button>
+        <div class="combo" id="toBox">
+          <label for="to">Куда</label>
+          <div class="field" data-icon="pin">
+            <input id="to" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="toList" autocomplete="off" placeholder="Название остановки" maxlength="150">
+            <button type="button" class="icon-button clear" aria-label="Очистить поле «Куда»" data-icon="close" hidden></button>
+          </div>
+          <ul role="listbox" id="toList" aria-label="Куда" hidden></ul>
+        </div>
+        <div class="when">
+          <label for="time">Время отправления</label>
+          <div class="field" data-icon="clock">
+            <input id="time" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="ЧЧ:ММ" aria-label="Время отправления, часы и минуты">
+            <button type="button" id="now" class="text">Сейчас</button>
+          </div>
+        </div>
+      </div>
+      <div class="actions">
+        <label class="toggle"><input type="checkbox" role="switch" id="direct">Без пересадок</label>
+        <button class="primary" id="find" data-icon="search">Найти маршрут</button>
+      </div>
+      <div id="warning" role="alert" hidden></div>
+    </form>
+    <section id="results" aria-live="polite" hidden></section>
+    <section id="recent" hidden>
+      <div class="title"><h2>Недавние поиски</h2><button class="text" id="forget" type="button">Очистить</button></div>
+      <div id="history"></div>
+    </section>
+    <section id="board">
+      <div class="title">
+        <h2>Ближайшие отправления</h2>
+        <div class="selector" data-icon="pin">
+          <select aria-label="Остановка для ближайших отправлений" id="station"></select>
+        </div>
+      </div>
+      <div id="departures" class="panel" aria-live="polite">Загружаем расписание…</div>
+    </section>
+  </main>
+  <footer></footer>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Разработчикам · Transit Planner</title>
+  <link rel="icon" href="/assets/logo.svg">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <script type="module" src="/js/developers.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header></header>
+  <main id="main" class="wrap developers">
+    <div class="title"><h1>API для разработчиков</h1>
+      <div class="links"><a href="/swagger/v1/swagger.json" target="_blank" rel="noopener">OpenAPI JSON</a>
+      <a class="primary" href="/swagger" data-icon="external" target="_blank" rel="noopener">Открыть Swagger</a></div>
+    </div>
+    <p>Получайте остановки и расписания, стройте поездки с пересадкой в своём приложении. Ответы в формате JSON.</p>
+    <section class="panel intro">
+      <h2>Базовый адрес</h2>
+      <div class="snippet" id="base"></div>
+      <p>Публичные GET-запросы не требуют авторизации. Для добавления, изменения и удаления записей сервер проверяет заголовок <code>X-API-Key</code>. Не помещайте ключ в публичный код.</p>
+      <p>Адрес localhost доступен только на этом компьютере. Для работы через интернет разверните API на доступном сервере с HTTPS.</p>
+    </section>
+    <div class="developer-grid">
+      <section class="panel"><h2>Основные запросы</h2><div id="endpoints"></div></section>
+      <section class="panel" id="examples">
+        <h2>Пример запроса</h2>
+        <div class="tabs" id="languages" role="group" aria-label="Язык примера"></div>
+        <div class="snippet" id="sample"></div>
+        <div class="title"><h3>Ответ JSON</h3><button class="text" id="repeat" data-icon="refresh">Повторить</button></div>
+        <div class="snippet" id="response" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+  <footer></footer>
+</body>
+</html>
